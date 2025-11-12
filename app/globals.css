@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer components {
+  .food-btn-primary {
+    @apply bg-gradient-to-r from-[#FFB30E] to-[#FF9F12] text-white 
+    font-semibold rounded-2xl 
+    shadow-[0_10px_25px_-5px_rgba(255,159,18,0.6)] 
+    hover:from-[#ff9900] hover:to-[#faac03] 
+    transition-all duration-300 ease-out 
+    transform hover:scale-105 focus:outline-none 
+    focus:ring-2 focus:ring-[#FFB30E] focus:ring-offset-2;
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  .food-btn-secondary {
+    @apply bg-gray-200 text-gray-800 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-all duration-150 ease-out focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  .food-card {
+    @apply bg-white rounded-xl transition-all duration-150 ease-out transform hover:-translate-y-1;
+  }
+
+  .food-input {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-150;
+  }
+
+  .food-modal {
+    @apply fixed inset-0 bg-white/50 flex items-center justify-center p-4 z-50;
+  }
+
+  .food-modal-content {
+    @apply bg-white rounded-2xl w-full max-w-md mx-auto;
+  }
+
+  /* .food-gradient-bg {
+    @apply bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent;
+  } */
+
+  .food-gradient-bg {
+    @apply bg-gradient-to-r from-orange-500 to-red-500 text-white 
+    hover:from-red-500 hover:to-orange-500 
+    transition-all duration-300;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .food-gradient-text {
+    @apply bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent;
+  }
+
+  .primary-orange {
+    @apply text-[#F17228];
+  }
+
+  .primary-yellow {
+    @apply text-[#FFB30E];
+  }
+
+  .primary-yellowish {
+    @apply text-[#FF9F12];
+  }
 }
